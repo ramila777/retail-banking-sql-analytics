@@ -39,18 +39,28 @@ ORDER  BY l.term_months, l.loan_amount DESC;
 --   kreditləri ayrıca limit və izləmə altında saxlamaq.
 
 
--- S4. İç-içə subquery (zəncir): müştəri xərci -> kvartil -> seqment. İçdən çölə oxunur.
+-- S4. Zəncirvari CTE: müştəri xərci -> kvartil -> seqment
+WITH cust_spend AS (
+    SELECT a.customer_id, SUM(t.amount) AS spend
+    FROM   clean_account_transaction t
+    JOIN   bank_accounts a ON a.account_id = t.account_id
+    WHERE  t.txn_category = 'CUSTOMER_ACTIVITY' AND t.transaction_type = 'Debit'
+    GROUP  BY a.customer_id
+),
+ranked AS (
+    SELECT customer_id, spend, NTILE(4) OVER (ORDER BY spend DESC) AS quartile
+    FROM   cust_spend
+),
+segmented AS (
+    SELECT customer_id, spend,
+           CASE quartile WHEN 1 THEN 'High' WHEN 4 THEN 'Low' ELSE 'Medium' END AS segment
+    FROM   ranked
+)
 SELECT segment, COUNT(*) AS customers, ROUND(AVG(spend)) AS avg_spend
-FROM  (SELECT customer_id, spend,
-              CASE quartile WHEN 1 THEN 'High' WHEN 4 THEN 'Low' ELSE 'Medium' END AS segment
-       FROM  (SELECT customer_id, spend, NTILE(4) OVER (ORDER BY spend DESC) AS quartile
-              FROM  (SELECT a.customer_id, SUM(t.amount) AS spend
-                     FROM   clean_account_transaction t
-                     JOIN   bank_accounts a ON a.account_id = t.account_id
-                     WHERE  t.txn_category = 'CUSTOMER_ACTIVITY' AND t.transaction_type = 'Debit'
-                     GROUP  BY a.customer_id)))
+FROM   segmented
 GROUP  BY segment
 ORDER  BY avg_spend DESC;
+
 -- Nəticə və tövsiyə: Müştərilərin ən çox xərcləyən 25%-i xərcin 61,3%-ni yaradır, ən az xərcləyən 25% isə yalnız 3,6%-ni.
 --   Tövsiyə: High seqmentini saxlamağa (limit, loyallıq təklifi), Low seqmentdə isə fəallığı artırmağa
 --   yönəlmək. Qeyd: seqmentlər müştərinin bank tarixçəsinin uzunluğunu nəzərə almır.
