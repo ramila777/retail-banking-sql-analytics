@@ -11,7 +11,7 @@ FROM   bank_accounts
 WHERE  account_type = 'Savings'
   AND  balance > (SELECT AVG(balance) FROM bank_accounts WHERE account_type = 'Savings')
 ORDER  BY balance DESC;
--- Nəticə və tövsiyə: Orta savings balansından yüksək hesablar: ___ hesab (___%). Tövsiyə: ___.
+-- Nəticə və tövsiyə: Orta savings balansından yüksək hesablar: 398 hesab (39,8%). Tövsiyə:bu hesabları əmanət və depozit məhsulları üçün hədəf qrup kimi götürmək.
 
 
 -- S2. NOT EXISTS: krediti olmayan müştərilər
