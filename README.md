@@ -61,12 +61,13 @@ Only the transaction table needed cleaning, so a single view was created: `clean
 
 ## Performance
 
-An account-level query on `account_transaction` (2.4 M rows) was measured with `EXPLAIN PLAN`:
+An account-level query on `account_transaction` (2.4 M rows) was measured with `EXPLAIN PLAN`. The "before" run used a `FULL` hint to force a full table scan; the result is identical in both runs (1,264 rows, sum 62,589,753).
 
 | | Before indexing | After indexing |
 |---|---|---|
 | Access path | `TABLE ACCESS FULL` | `INDEX RANGE SCAN` |
 | Cost | 10,510 | 46 |
+| Time | 0.316 s | 0.002 s |
 
 ## Key findings
 
