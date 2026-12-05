@@ -48,7 +48,7 @@ The audit found no duplicate IDs, no NULL or negative amounts and no orphan rows
 1. **Paired transactions.** Loan and fixed-deposit operations are written twice (one row per account), so `SUM(amount)` over all rows counts the money twice.
 2. **Unsigned amounts.** Every amount is positive; the direction is stored in `transaction_type` (Debit/Credit).
 3. **534 fixed-deposit openings** have no paired row (1,546 openings, 1,012 paired).
-4. **845 fixed-deposit maturity pairs** have different amounts on the two sides. The cause cannot be determined from the data, so no interest income was calculated.
+
 
 ## Cleaning
 
