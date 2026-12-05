@@ -117,6 +117,5 @@ FROM   customer_profile;
      1) Kredit/depozit əməliyyatları iki sətirdə yazılır -> SUM(amount) pulu iki dəfə sayır.
      2) Məbləğ həmişə müsbətdir, istiqaməti Debit/Credit göstərir.
      3) 534 depozit açılışının qarşı sətri yoxdur.
-     4) 845 FD maturity cütündə iki tərəfin məbləği fərqlidir (08, Step11).
    Dərin yoxlama (cütlərin məbləği): 08_analytical_queries.sql, Step11.
    ===================================================================== */
