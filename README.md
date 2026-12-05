@@ -4,6 +4,10 @@ End-to-end SQL analysis of a retail banking dataset in Oracle: data audit, clean
 
 Source: Kaggle, "Retail Banking Dataset 2020-2025" ([link](https://www.kaggle.com/datasets/subhanu/retail-banking-dataset)). The CSV files are not included in this repository.
 
+## Loading
+CSV files were imported with the SQL Developer Import Data wizard into four tables
+(account_transaction, bank_accounts, customer_profile, transaction_code).
+Column types: dates as DATE, amounts as NUMBER (verified in 01_audit.sql, block 2).
 
 ## Dataset
 
@@ -48,7 +52,7 @@ The audit found no duplicate IDs, no NULL or negative amounts and no orphan rows
 
 ## Cleaning
 
-Only the transaction table needed cleaning, so a single view was created: `clean_account_transaction`.
+Only the transaction table needed cleaning, so a single view was created: `clean_account_transaction`. Besides the cleaning view, 'vw_customer_360' and 'vw_monthly_activity' (Power BI source) are created.
 
 - `txn_category` separates real customer activity from loan, fixed-deposit and fee rows
 - `signed_amount` is positive for Credit and negative for Debit
