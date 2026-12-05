@@ -43,7 +43,7 @@ Run the scripts in order (01 to 07) in Oracle SQL Developer.
 
 ## Data audit
 
-The audit found no duplicate IDs, no NULL or negative amounts and no orphan rows. It did find four things that change how the data must be analysed:
+The audit found no duplicate IDs, no NULL or negative amounts and no orphan rows. It did find three things that change how the data must be analysed:
 
 1. **Paired transactions.** Loan and fixed-deposit operations are written twice (one row per account), so `SUM(amount)` over all rows counts the money twice.
 2. **Unsigned amounts.** Every amount is positive; the direction is stored in `transaction_type` (Debit/Credit).
@@ -52,12 +52,7 @@ The audit found no duplicate IDs, no NULL or negative amounts and no orphan rows
 
 ## Cleaning
 
-Only the transaction table needed cleaning, so a single view was created: `clean_account_transaction`. Besides the cleaning view, 'vw_customer_360' and 'vw_monthly_activity' (Power BI source) are created.
-
-- `txn_category` separates real customer activity from loan, fixed-deposit and fee rows
-- `signed_amount` is positive for Credit and negative for Debit
-- `is_unpaired_fd_open` flags the 534 unpaired openings (they are flagged, not deleted)
-- `is_system` flags rows written automatically by the bank
+Only the transaction table needed cleaning, so one cleaning view was created: `clean_account_transaction`. Two more views support the analysis: `vw_customer_360` (one row per customer) and `vw_monthly_activity` (monthly aggregate, Power BI source).
 
 ## Performance
 
@@ -72,7 +67,7 @@ An account-level query on `account_transaction` (2.4 M rows) was measured with `
 ## Key findings
 
 - 97.7% of rows are customer activity. Merchant payments are 42.4% of customer transactions, while interbank transfers carry about 75-77% of the spend value each year.
-- Inflows exceed outflows every year (net +6.71 bn over six years). Spend growth closely follows account growth (156 savings accounts at the end of 2020, 1,000 at the end of 2025); after 2022 the spend per account stays roughly flat.
+- Inflows exceed outflows every year (net +6.71 bn (amounts are in the dataset's currency units; currency is not specified) over six years). Spend growth closely follows account growth (156 savings accounts at the end of 2020, 1,000 at the end of 2025); after 2022 the spend per account stays roughly flat.
 - Amounts are right-skewed: the mean is about twice the median in every transaction type. The IQR rule flags 7.7% of transactions as outliers, so a fixed high percentile is a better threshold.
 - Loan amount is not correlated with interest rate (r = -0.045) or term (r = -0.008).
 - The top 25% of customers produce 61.3% of total spend.
