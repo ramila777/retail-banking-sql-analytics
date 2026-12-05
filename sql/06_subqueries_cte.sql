@@ -20,7 +20,8 @@ SELECT c.customer_id, c.city
 FROM   customer_profile c
 WHERE  NOT EXISTS (SELECT 1 FROM bank_accounts a
                    WHERE  a.customer_id = c.customer_id AND a.account_type = 'Loan');
--- Nəticə və tövsiyə: 1 000 müştərinin 334-ünün (33,4%) krediti yoxdur. Tövsiyə: onları, xüsusilə savings balansı yüksək olaraq qalır.
+-- Nəticə və tövsiyə: 1 000 müştərinin 334-ünün (33,4%) krediti yoxdur. Tövsiyə: onları, xüsusilə savings balansı yüksək
+--   olanları, kredit təklifi üçün hədəf qrup kimi götürmək.
 
 
 
