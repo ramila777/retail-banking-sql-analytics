@@ -2,9 +2,6 @@
    07_JOINS.SQL  -  JOIN NÖVLƏRİ (4 sorğu)
    INNER | LEFT | FULL OUTER | CROSS
 
-   Anti-join, SELF JOIN və fanout problemi 08_analytical_queries.sql-dədir
-   (Step06, Step11, Step05), burada təkrar yazmırıq.
-
    Əlaqələr:
      customer_profile.customer_id      = bank_accounts.customer_id
      bank_accounts.account_id          = account_transaction.account_id
