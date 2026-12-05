@@ -2,10 +2,8 @@
    03_INDEXES.SQL  -  İNDEKSLƏR VƏ PERFORMANS ÖLÇMƏSİ (4 addım)
 
    account_transaction 2.4 mln sətirdir. İndeks olmasa, hər filtr bütün
-   cədvəli oxuyur (FULL TABLE SCAN). Plan: əvvəl ölç, indeks yarat, yenidən ölç.
-   Addım 1 və 4-də planı və sorğunun vaxtını (nəticə pəncərəsinin üstündə
-   "Fetched ... in X seconds") qeyd et. Əvvəl/sonra müqayisəsi README-də
-   ən güclü sübutlardan biridir.
+   cədvəli oxuyur (FULL TABLE SCAN).
+   Plan: əvvəl ölç, indeks yarat, yenidən ölç. Nəticələr faylın sonundadır.
    ===================================================================== */
 
 
@@ -60,8 +58,9 @@ SELECT SUM(amount), COUNT(*)
 FROM   account_transaction
 WHERE  account_id = (SELECT MIN(account_id) FROM bank_accounts WHERE account_type = 'Savings');
 
-/* 
+/*
 Nəticə (EXPLAIN PLAN, account_transaction 2.4 mln sətir):
-   | Sorğu                     | İndeksdən əvvəl         | İndeksdən sonra          |
-   | Hesab üzrə əməliyyat cəmi | TABLE ACCESS FULL, 10,510 | INDEX RANGE SCAN, 46   | 
+   | Sorğu                     | İndeksdən əvvəl           | İndeksdən sonra        |
+   | Hesab üzrə əməliyyat cəmi | TABLE ACCESS FULL, 10,510 | INDEX RANGE SCAN, 46   |
+   | Icra vaxtı                | 0.316 san                 | 0.002 san              |
 */
